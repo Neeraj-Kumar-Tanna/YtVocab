@@ -1,0 +1,312 @@
+/* YtVocab — Floating Draggable & Resizable Meaning Card inside YouTube Player */
+#ytvocab-popup-card {
+  --ytv-bg-rgb: 17, 20, 32;
+  --ytv-bg-alpha: 0.92;
+  --ytv-border: rgba(139, 92, 246, 0.45);
+  --ytv-accent: #8b5cf6;
+  --ytv-accent-2: #6366f1;
+  --ytv-brand: #a5b4fc;
+  --ytv-text: #f8fafc;
+  --ytv-text-body: #e2e8f0;
+  --ytv-text-muted: #94a3b8;
+  --ytv-chip-bg: rgba(99, 102, 241, 0.25);
+  --ytv-chip-text: #c7d2fe;
+  --ytv-btn-bg: rgba(255, 255, 255, 0.08);
+  --ytv-font-size: 13.5px;
+
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  z-index: 2147483640;
+  width: 310px;
+  min-width: 220px;
+  min-height: 110px;
+  max-width: calc(100% - 16px);
+  max-height: calc(100% - 16px);
+  display: flex;
+  flex-direction: column;
+  padding: 11px 14px 15px;
+  border-radius: 14px;
+  background: rgba(var(--ytv-bg-rgb), var(--ytv-bg-alpha));
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--ytv-border);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+  color: var(--ytv-text);
+  font-family: "Segoe UI", Roboto, -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.45;
+  text-align: left;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(-10px) scale(0.98);
+  transition: opacity 0.22s ease, transform 0.22s ease;
+  box-sizing: border-box;
+  user-select: text;
+}
+
+/* Themes */
+#ytvocab-popup-card[data-theme="blue"] {
+  --ytv-bg-rgb: 12, 22, 42;
+  --ytv-border: rgba(56, 189, 248, 0.45);
+  --ytv-accent: #38bdf8;
+  --ytv-accent-2: #3b82f6;
+  --ytv-brand: #7dd3fc;
+  --ytv-chip-bg: rgba(56, 189, 248, 0.2);
+  --ytv-chip-text: #bae6fd;
+}
+
+#ytvocab-popup-card[data-theme="emerald"] {
+  --ytv-bg-rgb: 10, 28, 24;
+  --ytv-border: rgba(52, 211, 153, 0.45);
+  --ytv-accent: #34d399;
+  --ytv-accent-2: #10b981;
+  --ytv-brand: #6ee7b7;
+  --ytv-chip-bg: rgba(16, 185, 129, 0.22);
+  --ytv-chip-text: #a7f3d0;
+}
+
+#ytvocab-popup-card[data-theme="rose"] {
+  --ytv-bg-rgb: 32, 14, 24;
+  --ytv-border: rgba(244, 63, 94, 0.45);
+  --ytv-accent: #fb7185;
+  --ytv-accent-2: #f43f5e;
+  --ytv-brand: #fda4af;
+  --ytv-chip-bg: rgba(244, 63, 94, 0.22);
+  --ytv-chip-text: #fecdd3;
+}
+
+#ytvocab-popup-card[data-theme="light"] {
+  --ytv-bg-rgb: 248, 250, 252;
+  --ytv-border: rgba(99, 102, 241, 0.35);
+  --ytv-accent: #6366f1;
+  --ytv-accent-2: #8b5cf6;
+  --ytv-brand: #4f46e5;
+  --ytv-text: #0f172a;
+  --ytv-text-body: #334155;
+  --ytv-text-muted: #64748b;
+  --ytv-chip-bg: rgba(99, 102, 241, 0.14);
+  --ytv-chip-text: #4338ca;
+  --ytv-btn-bg: rgba(15, 23, 42, 0.08);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+}
+
+#ytvocab-popup-card.ytv-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+#ytvocab-popup-card.ytv-interacting {
+  transition: none !important;
+  user-select: none !important;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55), 0 0 0 2px var(--ytv-accent);
+}
+
+#ytvocab-popup-card * {
+  box-sizing: border-box;
+}
+
+/* Draggable Header */
+.ytv-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 7px;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+  flex-shrink: 0;
+}
+
+.ytv-header:active {
+  cursor: grabbing;
+}
+
+.ytv-brand-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ytv-drag-dots {
+  font-size: 12px;
+  line-height: 1;
+  color: var(--ytv-text-muted);
+  opacity: 0.7;
+  letter-spacing: -1px;
+}
+
+.ytv-brand {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ytv-brand);
+}
+
+.ytv-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  cursor: default;
+}
+
+.ytv-counter {
+  font-size: 11px;
+  color: var(--ytv-text-muted);
+  margin-right: 4px;
+}
+
+.ytv-icon-btn {
+  appearance: none;
+  border: none;
+  background: var(--ytv-btn-bg);
+  color: var(--ytv-text-body);
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  font-size: 14px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.ytv-icon-btn:hover:not(:disabled) {
+  background: var(--ytv-accent);
+  color: #ffffff;
+}
+
+.ytv-icon-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.ytv-save-btn.ytv-saved {
+  color: #facc15;
+  background: rgba(250, 204, 21, 0.2);
+}
+
+.ytv-close-btn:hover {
+  background: rgba(244, 63, 94, 0.85) !important;
+  color: #ffffff !important;
+}
+
+/* Scrollable body so shrinking height never clips text */
+.ytv-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.ytv-body::-webkit-scrollbar {
+  width: 4px;
+}
+
+.ytv-body::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.35);
+  border-radius: 999px;
+}
+
+.ytv-word-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 7px;
+  margin-bottom: 5px;
+}
+
+.ytv-word {
+  font-size: calc(var(--ytv-font-size) * 1.42);
+  font-weight: 700;
+  color: var(--ytv-text);
+  text-transform: capitalize;
+  letter-spacing: -0.01em;
+}
+
+.ytv-phonetic {
+  font-size: calc(var(--ytv-font-size) * 0.88);
+  color: var(--ytv-text-muted);
+  font-weight: 400;
+}
+
+.ytv-pos {
+  display: inline-flex;
+  align-items: center;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--ytv-chip-bg);
+  color: var(--ytv-chip-text);
+}
+
+.ytv-def {
+  margin: 0;
+  font-size: var(--ytv-font-size);
+  color: var(--ytv-text-body);
+  line-height: 1.48;
+}
+
+.ytv-example {
+  margin: 7px 0 2px;
+  font-size: calc(var(--ytv-font-size) * 0.89);
+  font-style: italic;
+  color: var(--ytv-text-muted);
+  border-left: 2px solid var(--ytv-accent);
+  padding-left: 8px;
+}
+
+/* Resize Handle (bottom-right) */
+.ytv-resize-handle {
+  position: absolute;
+  right: 3px;
+  bottom: 4px;
+  width: 16px;
+  height: 16px;
+  cursor: nwse-resize;
+  touch-action: none;
+  z-index: 3;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  opacity: 0.55;
+  transition: opacity 0.15s ease;
+}
+
+.ytv-resize-handle:hover,
+#ytvocab-popup-card.ytv-interacting .ytv-resize-handle {
+  opacity: 1;
+}
+
+.ytv-resize-handle::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-right: 2px solid var(--ytv-accent);
+  border-bottom: 2px solid var(--ytv-accent);
+  border-bottom-right-radius: 3px;
+}
+
+.ytv-progress-wrap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.08);
+  pointer-events: none;
+}
+
+.ytv-progress-bar {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, var(--ytv-accent-2), var(--ytv-accent));
+}
